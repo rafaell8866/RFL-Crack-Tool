@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rfl-crack-tool"
+version = "1.0.0"
+description = "Offline password security & hash auditing toolkit with advanced analyzer and hacker-style UI"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "RFL"}
+]
+keywords = ["password", "hash", "security", "offline", "cracker", "wordlist", "pentest"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+]
+dependencies = [
+    "rich>=13.9.0",
+    "pyfiglet>=1.0.2",
+    "bcrypt>=4.2.0",
+    "argon2-cffi>=23.1.0",
+]
+
+[project.scripts]
+rfl = "rfl_tool.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rafaell8866/RFL-Crack-Tool"
+Repository = "https://github.com/rafaell8866/RFL-Crack-Tool"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rfl_tool*"]
+
+[tool.setuptools.package-data]
+rfl_tool = ["*.txt"]
